@@ -1,0 +1,192 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Butterfly 🦋</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --accent-pink: #e91e63;
+            --soft-bg: #fff9eb; 
+            --dark-blue: #387580;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+        body {
+            background: var(--dark-blue);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        /* --- AUTH CARD --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .input-group { position: relative; margin: 20px 0; }
+
+        input {
+            width: 100%; padding: 15px; padding-right: 45px; border-radius: 12px; border: none;
+            background: rgba(255, 255, 255, 0.9); color: #333; font-size: 1rem; text-align: center; outline: none;
+        }
+
+        .toggle-password {
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+            cursor: pointer; color: var(--accent-pink); font-size: 1.1rem;
+        }
+
+        .btn-pink {
+            background: var(--accent-pink);
+            color: white; border: none; padding: 15px 25px; border-radius: 50px;
+            font-family: 'Poppins'; font-weight: 700; cursor: pointer; width: 100%;
+            transition: 0.3s; font-size: 1rem; text-transform: uppercase;
+        }
+
+        /* --- MODERN RESPONSIVE POPUP --- */
+        #popup-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+            z-index: 1000; justify-content: center; align-items: center; padding: 15px;
+        }
+
+        .cute-card {
+            background: var(--soft-bg); color: #1a1a1a;
+            width: 100%; max-width: 550px; max-height: 85vh;
+            border-radius: 30px; padding: 30px 10px 20px 20px; /* Padding for scrollbar space */
+            text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column; animation: zoomIn 0.4s ease-out;
+        }
+
+        .butterfly-icon {
+            font-size: 3.5rem; color: var(--accent-pink);
+            margin-bottom: 10px; animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* SCROLLABLE CONTENT AREA WITH VISIBLE SCROLLBAR */
+        .scroll-content {
+            overflow-y: scroll; /* Always show scrollbar track */
+            padding-right: 15px; margin-bottom: 20px; text-align: left;
+        }
+
+        /* Custom Scrollbar Styling (Visible & Pink) */
+        .scroll-content::-webkit-scrollbar { width: 8px; display: block; }
+        .scroll-content::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .scroll-content::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 10px; }
+
+        .message-top { text-align: center; font-size: 1.1rem; margin-bottom: 15px; line-height: 1.5; }
+
+        .security-note {
+            background: #fff; border: 2px solid #ffdeef; padding: 18px;
+            border-radius: 20px; font-size: 0.95rem; color: #c2185b;
+            font-weight: 600; line-height: 1.6;
+        }
+
+        .signature { text-align: center; font-weight: bold; color: #555; margin-top: 15px; }
+
+        #video-screen { display: none; width: 100%; height: 100%; background: #000; flex-direction: column; align-items: center; justify-content: center; }
+        video { width: 100%; max-width: 800px; border-radius: 15px; }
+
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="auth-screen" class="glass-card">
+        <h2 style="font-family: 'Poppins'; color: white;">Made By Hassan</h2>
+        <p style="color: #eee; margin-top: 10px; font-size: 0.9rem;">password ha apki ludo wali unique id jis per pink suit dp wali pic lagi hui ha</p>
+        <div class="input-group">
+            <input type="password" id="passInput" placeholder="Unique ID..." autocomplete="off">
+            <i class="fa-solid fa-eye toggle-password" onclick="togglePass()"></i>
+        </div>
+        <button class="btn-pink" onclick="verify()">Unlock Now</button>
+    </div>
+
+    <div id="popup-overlay">
+        <div class="cute-card">
+            <div class="butterfly-icon">🦋</div>
+            <h1>Hi Fiza 🦋</h1>
+            
+            <div class="scroll-content">
+                <p class="message-top">
+                    Kasi ho ? Bohat yaad ati ha apki, apko dekhta rehta hu daily pics ma. <br>
+                    <b>Mashallah piyari ho bohat ziada.</b>
+                </p>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-shield-halved" style="margin-bottom: 8px; font-size: 1.2rem; display: block;"></i>
+                    samajhdar to ho ap lakin ma reminder karwa raha hu ye sab
+                    <br><br>
+                    Acha wo mana aik video dekhi thi aj subah 5 bjy wo video dekh kar apka khayal aa gaya mjhy is lye mana aik video add ki ha isma usko complete dekhna or kisi bhe unknown numbers sa koi video call audio call ya koi link bhe open ni krna samjh ai...
+                    <br><br>
+                    Bohat buray buray AI Tools aye howay hain pics ko aisa edits karty hain k agla banda ka sath kuch bhe ho sakta ha is lye ma kehta hu apni DP per apni pics nhe lgaya karo yar change kar lo Dp sari jagah sa plz ab bat maan lo mari. 
+                    <br><br>
+                    Dekho ab apna kaha tha wait kr 4 saal k lye ab ma wait kar raha hu is lye mana insta per messege ni kiya ye project bana diya or mari story 3,4 log or bhe dekhy hain is lye password lagaya ha. 
+                    <br><br>
+                    Ab ap mari bat mano lo or dpz change karlo insta sa and ludo sa or jaha jaha bhe lagai hui ha apni pics plz secure raha karo social media per. theek ha?
+                </div>
+                
+                <p class="signature">Khayal rakhna apna Butterfly.</p>
+            </div>
+
+            <button class="btn-pink" onclick="showVideo()">Watch Video ✨</button>
+        </div>
+    </div>
+
+    <div id="video-screen">
+        <video id="mainVid" controls controlsList="nodownload">
+            <source src="video1.mp4" type="video/mp4">
+        </video>
+        <button class="btn-pink" style="width: auto; margin-top: 20px; background: #333;" onclick="location.reload()">Back to Lock</button>
+    </div>
+
+    <script>
+        // Security: Block DevTools and Right Click
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 67 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
+                return false;
+            }
+        };
+
+        function togglePass() {
+            const p = document.getElementById('passInput');
+            p.type = p.type === "password" ? "text" : "password";
+        }
+
+        function verify() {
+            const val = document.getElementById('passInput').value;
+            if (val === "34975006641") {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('popup-overlay').style.display = 'flex';
+            } else {
+                alert("Ghalat ID!");
+            }
+        }
+
+        function showVideo() {
+            document.getElementById('popup-overlay').style.display = 'none';
+            document.getElementById('video-screen').style.display = 'flex';
+            document.getElementById('mainVid').play();
+        }
+    </script>
+</body>
+</html>
